@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+*.log
+
+# Model files (if large)
+# Uncomment if you don't want to track model files
+# *.pkl
+# *.yml
+# Trained_Model/
+# TrainingImage/
+
+# Environment variables
+.env
+.env.local
+
