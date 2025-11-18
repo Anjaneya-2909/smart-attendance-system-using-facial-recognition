@@ -29,9 +29,9 @@ Thumbs.db
 
 # Model files (if large)
 # Uncomment if you don't want to track model files
-# *.pkl
-# *.yml
-# Trained_Model/
+*.pkl
+*.yml
+Trained_Model/
 # TrainingImage/
 
 # Environment variables
