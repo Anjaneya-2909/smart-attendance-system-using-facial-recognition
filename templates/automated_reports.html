@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automated Reports</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    {% include 'adminhome.html' %}
+    <div class="container mt-4">
+        <h2>📋 Automated Reports</h2>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5>⚠️ Low Attendance Students (< 75%)</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if low_attendance %}
+                        <form method="post" action="{{url_for('send_notifications')}}">
+                            <input type="hidden" name="type" value="low_attendance">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Roll No</th>
+                                            <th>Name</th>
+                                            <th>Attendance %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for student in low_attendance %}
+                                        <tr>
+                                            <td><input type="checkbox" name="roll_numbers" value="{{student.roll}}"></td>
+                                            <td>{{student.roll}}</td>
+                                            <td>{{student.name}}</td>
+                                            <td><span class="badge bg-warning">{{student.percentage}}%</span></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="submit" class="btn btn-warning">Send Notifications</button>
+                        </form>
+                        {% else %}
+                        <p class="text-success">✅ No students with low attendance!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-danger">
+                        <h5>❌ Absent Today ({{today}})</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if absent_today %}
+                        <form method="post" action="{{url_for('send_notifications')}}">
+                            <input type="hidden" name="type" value="absent_today">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Select</th>
+                                            <th>Roll Number</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for roll in absent_today %}
+                                        <tr>
+                                            <td><input type="checkbox" name="roll_numbers" value="{{roll}}"></td>
+                                            <td>{{roll}}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="submit" class="btn btn-danger">Send Notifications</button>
+                        </form>
+                        {% else %}
+                        <p class="text-success">✅ All students present today!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{{url_for('dashboard')}}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

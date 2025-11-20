@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Advanced Search</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/css/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    {% include 'adminhome.html' %}
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header">
+                <h3>🔍 Advanced Search</h3>
+            </div>
+            <div class="card-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+                
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Roll Number</label>
+                            <input type="text" class="form-control" name="roll_number" 
+                                   placeholder="Optional">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" name="status">
+                                <option value="">All Status</option>
+                                <option value="Early Coming">Early Coming</option>
+                                <option value="Late Coming">Late Coming</option>
+                                <option value="Afternoon Come">Afternoon Come</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Start Date (dd-mm-yyyy)</label>
+                            <input type="text" class="form-control" name="start_date" 
+                                   placeholder="01-01-2024">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">End Date (dd-mm-yyyy)</label>
+                            <input type="text" class="form-control" name="end_date" 
+                                   placeholder="31-01-2024">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="{{url_for('dashboard')}}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

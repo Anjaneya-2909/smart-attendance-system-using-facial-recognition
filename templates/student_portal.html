@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal - Attendance Lookup</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/css/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .portal-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="portal-container">
+            <h2 class="text-center mb-4">📚 Student Attendance Portal</h2>
+            <p class="text-center text-muted">Enter your roll number to view your attendance</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            
+            <form action="{{url_for('student_lookup')}}" method="post">
+                <div class="mb-3">
+                    <label for="roll_number" class="form-label">Roll Number</label>
+                    <input type="text" class="form-control" id="roll_number" name="roll_number" 
+                           placeholder="Enter your roll number" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Lookup Attendance</button>
+            </form>
+            
+            <div class="text-center mt-4">
+                <a href="{{url_for('index')}}" class="text-decoration-none">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

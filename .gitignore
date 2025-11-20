@@ -4,37 +4,54 @@ __pycache__/
 *$py.class
 *.so
 .Python
-env/
-venv/
-ENV/
 *.egg-info/
 dist/
 build/
+.venv/
+venv/
+ENV/
+env/
+
+# Application specific
+attendance_system.log
+*.log
+label_encoder.pkl
+*.pkl
+
+# Training data (large files)
+TrainingImage/
+Trained_Model/
+ImageUnknown/
 
 # Database
 *.db
 *.sqlite
 *.sqlite3
 
+# OS files
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+*~
+
 # IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# OS
-Thumbs.db
-.DS_Store
-*.log
-
-# Model files (if large)
-# Uncomment if you don't want to track model files
-*.pkl
-*.yml
-Trained_Model/
-# TrainingImage/
+*.iml
 
 # Environment variables
 .env
 .env.local
+
+# Backup files
+backups/
+*.bak
+
+# CSV data (if contains sensitive info)
+# Student_Details/StudentDetails.csv
+
+# Temporary files
+*.tmp
+temp/
 

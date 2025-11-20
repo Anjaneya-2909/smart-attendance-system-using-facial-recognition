@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Report - {{student_name}}</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/css/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>📊 Attendance Report</h3>
+            </div>
+            <div class="card-body">
+                <h4>{{student_name}}</h4>
+                <p class="text-muted">Roll Number: {{roll_number}}</p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <h5>Present Days</h5>
+                                <h2>{{present_days}}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card bg-secondary text-white">
+                            <div class="card-body">
+                                <h5>Total Days</h5>
+                                <h2>{{total_days}}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card {% if attendance_percentage >= 75 %}bg-success{% else %}bg-warning{% endif %} text-white">
+                            <div class="card-body">
+                                <h5>Attendance %</h5>
+                                <h2>{{attendance_percentage}}%</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5>Recent Attendance Records</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>In Time</th>
+                                <th>Status</th>
+                                <th>Out Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in attendance_records %}
+                            <tr>
+                                <td>{{record[7]}}</td>
+                                <td>{{record[2]}}</td>
+                                <td><span class="badge bg-info">{{record[3]}}</span></td>
+                                <td>{{record[4] or 'N/A'}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-4">
+                    <a href="{{url_for('student_portal')}}" class="btn btn-secondary">← Back</a>
+                    <a href="{{url_for('index')}}" class="btn btn-primary">Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

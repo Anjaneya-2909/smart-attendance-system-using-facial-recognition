@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Advanced Dashboard</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/css/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .stat-card.success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .stat-card.info { background: linear-gradient(135deg, #3494E6 0%, #EC6EAD 100%); }
+        .stat-card.warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    </style>
+</head>
+<body>
+    {% include 'adminhome.html' %}
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+        
+        <h1 class="mb-4">📊 Advanced Dashboard</h1>
+        
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <h3>{{ stats.total_students }}</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <h3>{{ stats.total_attendance }}</h3>
+                    <p>Total Records</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <h3 id="today-count">{{ stats.today_attendance }}</h3>
+                    <p>Today's Attendance</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <h3>{{ stats.month_attendance }}</h3>
+                    <p>{{ stats.current_month }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header"><h5>Weekly Trend</h5></div>
+                    <div class="card-body">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header"><h5>Top Students</h5></div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            {% for student in stats.top_students %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Roll {{student[0]}}</span>
+                                <span class="badge bg-primary">{{student[1]}} records</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header"><h5>Quick Actions</h5></div>
+                    <div class="card-body">
+                        <a href="{{url_for('addback')}}" class="btn btn-primary">Add Student</a>
+                        <a href="{{url_for('trainback')}}" class="btn btn-success">Train Model</a>
+                        <a href="{{url_for('prediction')}}" class="btn btn-info">Mark Attendance</a>
+                        <a href="{{url_for('analytics')}}" class="btn btn-warning">Analytics</a>
+                        <a href="{{url_for('advanced_search')}}" class="btn btn-secondary">Advanced Search</a>
+                        <a href="{{url_for('automated_reports')}}" class="btn btn-dark">Reports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Real-time updates
+        const socket = io();
+        socket.on('stats_update', function(data) {
+            document.getElementById('today-count').textContent = data.today_attendance;
+        });
+        
+        // Weekly chart
+        const ctx = document.getElementById('weeklyChart').getContext('2d');
+        const weeklyData = {{ stats.weekly_data|tojson }};
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeklyData.map(d => d.date),
+                datasets: [{
+                    label: 'Attendance',
+                    data: weeklyData.map(d => d.count),
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.1
+                }]
+            }
+        });
+    </script>
+    <script src="../static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

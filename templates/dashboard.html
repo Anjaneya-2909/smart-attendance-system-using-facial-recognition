@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Smart Attendance System</title>
+    
+    <link href="static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="static/css/tooplate-little-fashion.css" rel="stylesheet">
+    <style>
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        .stat-card p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        .stat-card.primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .stat-card.success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .stat-card.info { background: linear-gradient(135deg, #3494E6 0%, #EC6EAD 100%); }
+        .stat-card.warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{{url_for('index')}}">
+                <strong><span>Smart</span> Attendance</strong>
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('dashboard')}}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('adminhome')}}">Admin Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('logout')}}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <h1 class="mb-4">Dashboard Overview</h1>
+        
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card primary">
+                    <h3>{{ stats.total_students }}</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <h3>{{ stats.total_attendance }}</h3>
+                    <p>Total Attendance Records</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <h3>{{ stats.today_attendance }}</h3>
+                    <p>Today's Attendance</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <h3>{{ stats.month_attendance }}</h3>
+                    <p>{{ stats.current_month }} Attendance</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Attendance by Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Early Coming</span>
+                                <span class="badge bg-success">{{ stats.status_counts.get('Early Coming', 0) }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Late Coming</span>
+                                <span class="badge bg-warning">{{ stats.status_counts.get('Late Coming', 0) }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Afternoon Come</span>
+                                <span class="badge bg-info">{{ stats.status_counts.get('Afternoon Come', 0) }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <a href="{{url_for('addback')}}" class="btn btn-primary btn-block mb-2 w-100">Add Student</a>
+                        <a href="{{url_for('trainback')}}" class="btn btn-success btn-block mb-2 w-100">Train Model</a>
+                        <a href="{{url_for('prediction')}}" class="btn btn-info btn-block mb-2 w-100">Mark Attendance</a>
+                        <a href="{{url_for('viewreport')}}" class="btn btn-warning btn-block mb-2 w-100">View Reports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Recent Attendance (Last 10 Records)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Date</th>
+                                        <th>In Time</th>
+                                        <th>Status</th>
+                                        <th>Out Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in stats.recent_attendance %}
+                                    <tr>
+                                        <td>{{ record[1] }}</td>
+                                        <td>{{ record[7] }}</td>
+                                        <td>{{ record[2] }}</td>
+                                        <td><span class="badge bg-info">{{ record[3] }}</span></td>
+                                        <td>{{ record[4] or 'N/A' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/jquery.min.js"></script>
+    <script src="static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
