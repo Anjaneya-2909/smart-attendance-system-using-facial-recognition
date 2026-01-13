@@ -136,12 +136,11 @@ This project is open source and available for educational purposes.
 
 ## 👤 Author
 
-Devesh T
+Anjaneya reddy M
 
 ## 🔗 Repository
 
-https://github.com/devesht0226/Smart-Attendence-System-based-On-Facial-Recognition-Using-Deep-Learning
-
+https://github.com/Anjaneya-2909/smart-attendance-system-using-facial-recognition.git
 ---
 
 **Version**: Advanced  
